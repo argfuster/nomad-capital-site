@@ -784,75 +784,51 @@ function wswSelect(tabEl){
       <!-- GRID DE TRADE IDEAS -->
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem">
 
-        <!-- TRADE IDEA: AL30 — De pesos a dólares (ABIERTO) -->
+        <!-- TRADE IDEA: AL30 — De pesos a dólares (CERRADO) -->
         <div class="reveal" style="background:#ffffff;border:1px solid rgba(20,20,16,0.1);padding:2.5rem;transition:border-color 0.2s,box-shadow 0.2s;box-shadow:0 2px 12px rgba(20,20,16,0.04)" onmouseover="this.style.borderColor='rgba(20,20,16,0.25)';this.style.boxShadow='0 6px 20px rgba(20,20,16,0.08)'" onmouseout="this.style.borderColor='rgba(20,20,16,0.1)';this.style.boxShadow='0 2px 12px rgba(20,20,16,0.04)'">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem">
-            <div data-es="Renta Fija · Abierto" data-en="Fixed Income · Open" style="font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:#4A8B6A;border:1px solid rgba(74,139,106,0.4);padding:0.25rem 0.75rem">Renta Fija · Abierto</div>
-            <div data-es="25/11/2026 → En curso" data-en="11/25/2026 → Ongoing" style="font-size:0.6rem;color:rgba(20,20,16,0.4);letter-spacing:0.05em">25/11/2026 → En curso</div>
+            <div data-es="Renta Fija · Cerrado" data-en="Fixed Income · Closed" style="font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:#C47A7A;border:1px solid rgba(196,122,122,0.4);padding:0.25rem 0.75rem">Renta Fija · Cerrado</div>
+            <div data-es="25/11/2026 → 22/12/2026" data-en="11/25/2026 → 12/22/2026" style="font-size:0.6rem;color:rgba(20,20,16,0.4);letter-spacing:0.05em">25/11/2026 → 22/12/2026</div>
           </div>
-          <h3 data-es="AL30 — De pesos a dólares" data-en="AL30 — De pesos a dólares" style="font-family:var(--serif);font-size:1.5rem;font-weight:300;color:var(--ink);line-height:1.3;margin-bottom:0.75rem">AL30 — De pesos a dólares</h3>
-          <p data-es="Rotación desde caución, plazos fijos y Lecaps al Bonar 2030, comprado en pesos y mantenido hasta fines de 2027. Cobra u$s16,45 cada 100 VN en 2027 (35% del capital) con TIR de entrada de 20,6%." data-en="Rotation from overnight repo, time deposits and Lecaps into the Bonar 2030, bought in pesos and held until the end of 2027. Collects u$s16.45 per 100 face value in 2027 (35% of capital) with a 20.6% entry yield." style="font-size:0.8rem;color:rgba(20,20,16,0.6);line-height:1.7;margin-bottom:2rem">Rotación desde caución, plazos fijos y Lecaps al Bonar 2030, comprado en pesos y mantenido hasta fines de 2027. Cobra u$s16,45 cada 100 VN en 2027 (35% del capital) con TIR de entrada de 20,6%.</p>
+          <h3 data-es="AL30 — De pesos a dólares" data-en="AL30 — From pesos to dollars" style="font-family:var(--serif);font-size:1.5rem;font-weight:300;color:var(--ink);line-height:1.3;margin-bottom:0.75rem">AL30 — De pesos a dólares</h3>
+          <p data-es="Rotación desde caución, plazos fijos y Lecaps al Bonar 2030, comprado en pesos. La TIR bajó de 20,6% a 13,5% en 27 días y se tomó la ganancia a u$s53,10 por cada 100 VN, sin esperar los pagos de 2027." data-en="Rotation from overnight repo, time deposits and Lecaps into the Bonar 2030, bought in pesos. The yield fell from 20.6% to 13.5% in 27 days and the gain was taken at u$s53.10 per 100 face value, without waiting for the 2027 payments." style="font-size:0.8rem;color:rgba(20,20,16,0.6);line-height:1.7;margin-bottom:2rem">Rotación desde caución, plazos fijos y Lecaps al Bonar 2030, comprado en pesos. La TIR bajó de 20,6% a 13,5% en 27 días y se tomó la ganancia a u$s53,10 por cada 100 VN, sin esperar los pagos de 2027.</p>
           <div style="display:flex;gap:1rem;margin-bottom:2rem">
             <div style="flex:1;background:rgba(61,107,82,0.1);padding:1rem;text-align:center">
               <div data-es="Rendimiento" data-en="Return" style="font-size:0.6rem;color:rgba(20,20,16,0.45);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem">Rendimiento</div>
-              <div id="bondRet_al30" style="font-family:var(--serif);font-size:0.9rem;color:var(--ink)">—</div>
+              <div style="font-family:var(--serif);font-size:0.9rem;color:var(--sage)">+11.74%</div>
             </div>
             <div style="flex:1;background:rgba(61,107,82,0.1);padding:1rem;text-align:center">
-              <div data-es="TIR actual" data-en="Current yield" style="font-size:0.6rem;color:rgba(20,20,16,0.45);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem">TIR actual</div>
-              <div id="bondTir_al30" style="font-family:var(--serif);font-size:0.9rem;color:var(--ink)">—</div>
+              <div data-es="TIR entrada → salida" data-en="Entry → exit yield" style="font-size:0.6rem;color:rgba(20,20,16,0.45);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem">TIR entrada → salida</div>
+              <div data-es="20,6% → 13,5%" data-en="20.6% → 13.5%" style="font-family:var(--serif);font-size:0.9rem;color:var(--ink)">20,6% → 13,5%</div>
             </div>
           </div>
-          <a href="al30_tracker.html" data-es="Ver seguimiento →" data-en="View tracker →" style="display:inline-flex;align-items:center;gap:0.5rem;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--sage-lt);text-decoration:none;border-bottom:1px solid rgba(61,107,82,0.3);padding-bottom:0.25rem;transition:all 0.2s" onmouseover="this.style.color='var(--ink)';this.style.borderBottomColor='rgba(20,20,16,0.4)'" onmouseout="this.style.color='var(--sage-lt)';this.style.borderBottomColor='rgba(61,107,82,0.3)'">
-            Ver seguimiento →
+          <a href="al30_tracker.html" data-es="Ver resultado completo →" data-en="View full results →" style="display:inline-flex;align-items:center;gap:0.5rem;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--sage-lt);text-decoration:none;border-bottom:1px solid rgba(61,107,82,0.3);padding-bottom:0.25rem;transition:all 0.2s" onmouseover="this.style.color='var(--ink)';this.style.borderBottomColor='rgba(20,20,16,0.4)'" onmouseout="this.style.color='var(--sage-lt)';this.style.borderBottomColor='rgba(61,107,82,0.3)'">
+            Ver resultado completo →
           </a>
         </div>
 
-        <!-- TRADE IDEA: GD30 — Global 2030, ley Nueva York (ABIERTO) -->
+        <!-- TRADE IDEA: GD30 — Global 2030, ley Nueva York (CERRADO) -->
         <div class="reveal" style="background:#ffffff;border:1px solid rgba(20,20,16,0.1);padding:2.5rem;transition:border-color 0.2s,box-shadow 0.2s;box-shadow:0 2px 12px rgba(20,20,16,0.04)" onmouseover="this.style.borderColor='rgba(20,20,16,0.25)';this.style.boxShadow='0 6px 20px rgba(20,20,16,0.08)'" onmouseout="this.style.borderColor='rgba(20,20,16,0.1)';this.style.boxShadow='0 2px 12px rgba(20,20,16,0.04)'">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem">
-            <div data-es="Renta Fija · Abierto" data-en="Fixed Income · Open" style="font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:#4A8B6A;border:1px solid rgba(74,139,106,0.4);padding:0.25rem 0.75rem">Renta Fija · Abierto</div>
-            <div data-es="25/11/2026 → En curso" data-en="11/25/2026 → Ongoing" style="font-size:0.6rem;color:rgba(20,20,16,0.4);letter-spacing:0.05em">25/11/2026 → En curso</div>
+            <div data-es="Renta Fija · Cerrado" data-en="Fixed Income · Closed" style="font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:#C47A7A;border:1px solid rgba(196,122,122,0.4);padding:0.25rem 0.75rem">Renta Fija · Cerrado</div>
+            <div data-es="25/11/2026 → 22/12/2026" data-en="11/25/2026 → 12/22/2026" style="font-size:0.6rem;color:rgba(20,20,16,0.4);letter-spacing:0.05em">25/11/2026 → 22/12/2026</div>
           </div>
-          <h3 data-es="GD30 — Global 2030, ley Nueva York" data-en="GD30 — Global 2030, ley Nueva York" style="font-family:var(--serif);font-size:1.5rem;font-weight:300;color:var(--ink);line-height:1.3;margin-bottom:0.75rem">GD30 — Global 2030, ley Nueva York</h3>
-          <p data-es="Compra del Global 2030 en Nueva York a 72,00 (TIR de entrada 22,7%), con cobro en dólares en el exterior. Los dos pagos de 2027 devuelven el 36% del capital; solo pierde con una TIR de salida superior a 58,7%." data-en="Purchase of the Global 2030 in New York at 72.00 (22.7% entry yield), paid in dollars abroad. The two 2027 payments return 36% of the capital; it only loses if the exit yield exceeds 58.7%." style="font-size:0.8rem;color:rgba(20,20,16,0.6);line-height:1.7;margin-bottom:2rem">Compra del Global 2030 en Nueva York a 72,00 (TIR de entrada 22,7%), con cobro en dólares en el exterior. Los dos pagos de 2027 devuelven el 36% del capital; solo pierde con una TIR de salida superior a 58,7%.</p>
+          <h3 data-es="GD30 — Global 2030, ley Nueva York" data-en="GD30 — Global 2030, New York law" style="font-family:var(--serif);font-size:1.5rem;font-weight:300;color:var(--ink);line-height:1.3;margin-bottom:0.75rem">GD30 — Global 2030, ley Nueva York</h3>
+          <p data-es="Compra del Global 2030 en Nueva York a 72,00, con cobro en dólares en el exterior. La TIR bajó de 22,7% a 14,7% en 27 días y se tomó la ganancia a u$s52,20 por cada 100 VN, sin esperar los pagos de 2027." data-en="Purchase of the Global 2030 in New York at 72.00, paid in dollars abroad. The yield fell from 22.7% to 14.7% in 27 days and the gain was taken at u$s52.20 per 100 face value, without waiting for the 2027 payments." style="font-size:0.8rem;color:rgba(20,20,16,0.6);line-height:1.7;margin-bottom:2rem">Compra del Global 2030 en Nueva York a 72,00, con cobro en dólares en el exterior. La TIR bajó de 22,7% a 14,7% en 27 días y se tomó la ganancia a u$s52,20 por cada 100 VN, sin esperar los pagos de 2027.</p>
           <div style="display:flex;gap:1rem;margin-bottom:2rem">
             <div style="flex:1;background:rgba(61,107,82,0.1);padding:1rem;text-align:center">
               <div data-es="Rendimiento" data-en="Return" style="font-size:0.6rem;color:rgba(20,20,16,0.45);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem">Rendimiento</div>
-              <div id="bondRet_gd30" style="font-family:var(--serif);font-size:0.9rem;color:var(--ink)">—</div>
+              <div style="font-family:var(--serif);font-size:0.9rem;color:var(--sage)">+12.84%</div>
             </div>
             <div style="flex:1;background:rgba(61,107,82,0.1);padding:1rem;text-align:center">
-              <div data-es="TIR actual" data-en="Current yield" style="font-size:0.6rem;color:rgba(20,20,16,0.45);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem">TIR actual</div>
-              <div id="bondTir_gd30" style="font-family:var(--serif);font-size:0.9rem;color:var(--ink)">—</div>
+              <div data-es="TIR entrada → salida" data-en="Entry → exit yield" style="font-size:0.6rem;color:rgba(20,20,16,0.45);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem">TIR entrada → salida</div>
+              <div data-es="22,7% → 14,7%" data-en="22.7% → 14.7%" style="font-family:var(--serif);font-size:0.9rem;color:var(--ink)">22,7% → 14,7%</div>
             </div>
           </div>
-          <a href="gd30_tracker.html" data-es="Ver seguimiento →" data-en="View tracker →" style="display:inline-flex;align-items:center;gap:0.5rem;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--sage-lt);text-decoration:none;border-bottom:1px solid rgba(61,107,82,0.3);padding-bottom:0.25rem;transition:all 0.2s" onmouseover="this.style.color='var(--ink)';this.style.borderBottomColor='rgba(20,20,16,0.4)'" onmouseout="this.style.color='var(--sage-lt)';this.style.borderBottomColor='rgba(61,107,82,0.3)'">
-            Ver seguimiento →
+          <a href="gd30_tracker.html" data-es="Ver resultado completo →" data-en="View full results →" style="display:inline-flex;align-items:center;gap:0.5rem;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--sage-lt);text-decoration:none;border-bottom:1px solid rgba(61,107,82,0.3);padding-bottom:0.25rem;transition:all 0.2s" onmouseover="this.style.color='var(--ink)';this.style.borderBottomColor='rgba(20,20,16,0.4)'" onmouseout="this.style.color='var(--sage-lt)';this.style.borderBottomColor='rgba(61,107,82,0.3)'">
+            Ver resultado completo →
           </a>
         </div>
-
-        <script>
-          (function() {
-            var URL = "https://mtdezblfhjiuvkleekbz.supabase.co/rest/v1/bond_tracker";
-            var KEY = "sb_publishable_fA7oaY8dUrNXuL3Xz8uhUw_fU9tTHah";
-            var MAP = { al30_pesos_2027: "al30", gd30_ny_2027: "gd30" };
-            Object.keys(MAP).forEach(function(estrategia) {
-              fetch(URL + "?select=pnl_pct,tir&estrategia=eq." + estrategia + "&order=fecha.desc&limit=1", {
-                headers: { "apikey": KEY, "Authorization": "Bearer " + KEY }
-              })
-              .then(function(r) { return r.json(); })
-              .then(function(filas) {
-                var k = MAP[estrategia];
-                var ret = document.getElementById("bondRet_" + k), tir = document.getElementById("bondTir_" + k);
-                if (!filas || !filas.length) { ret.textContent = "—"; return; }
-                var pnl = parseFloat(filas[0].pnl_pct);
-                ret.textContent = (pnl >= 0 ? "+" : "") + pnl.toFixed(2) + "%";
-                ret.style.color = pnl >= 0 ? "var(--sage)" : "#8B3A3A";
-                if (filas[0].tir !== null) tir.textContent = parseFloat(filas[0].tir).toFixed(1) + "%";
-              })
-              .catch(function() { document.getElementById("bondRet_" + MAP[estrategia]).textContent = "—"; });
-            });
-          })();
-        </script>
 
         <!-- TRADE IDEA (medio): Tail Risk — Long Strangle IWM (CERRADO) -->
         <div class="reveal" style="background:#ffffff;border:1px solid rgba(20,20,16,0.1);padding:2.5rem;transition:border-color 0.2s,box-shadow 0.2s;box-shadow:0 2px 12px rgba(20,20,16,0.04)" onmouseover="this.style.borderColor='rgba(20,20,16,0.25)';this.style.boxShadow='0 6px 20px rgba(20,20,16,0.08)'" onmouseout="this.style.borderColor='rgba(20,20,16,0.1)';this.style.boxShadow='0 2px 12px rgba(20,20,16,0.04)'">
@@ -1295,7 +1271,7 @@ document.querySelectorAll('.reveal').forEach(el => {
 .wa-float svg { width: 28px; height: 28px; flex-shrink: 0; }
 .wa-float span { font-family: var(--sans, sans-serif); font-size: 0.82rem; font-weight: 500; }
 </style>
-<a class="wa-float" id="waFloat" href="https://wa.me/5492233064584?text=Hola%2C%20quiero%20sumarme%20a%20la%20lista%20de%20difusi%C3%B3n%20del%20informe%20semanal%20de%20Nomad%20Capital." target="_blank" rel="noopener" data-href-es="https://wa.me/5492233064584?text=Hola%2C%20quiero%20sumarme%20a%20la%20lista%20de%20difusi%C3%B3n%20del%20informe%20semanal%20de%20Nomad%20Capital." data-href-en="https://wa.me/5492233064584?text=Hi%2C%20I%27d%20like%20to%20join%20the%20weekly%20report%20distribution%20list%20for%20Nomad%20Capital." aria-label="Suscribite al informe semanal por WhatsApp" data-aria-es="Suscribite al informe semanal por WhatsApp" data-aria-en="Subscribe to the weekly report via WhatsApp">
+<a class="wa-float" id="waFloat" href="https://wa.me/5492233019465?text=Hola%2C%20quiero%20sumarme%20a%20la%20lista%20de%20difusi%C3%B3n%20del%20informe%20semanal%20de%20Nomad%20Capital." target="_blank" rel="noopener" data-href-es="https://wa.me/5492233019465?text=Hola%2C%20quiero%20sumarme%20a%20la%20lista%20de%20difusi%C3%B3n%20del%20informe%20semanal%20de%20Nomad%20Capital." data-href-en="https://wa.me/5492233019465?text=Hi%2C%20I%27d%20like%20to%20join%20the%20weekly%20report%20distribution%20list%20for%20Nomad%20Capital." aria-label="Suscribite al informe semanal por WhatsApp" data-aria-es="Suscribite al informe semanal por WhatsApp" data-aria-en="Subscribe to the weekly report via WhatsApp">
   <svg viewBox="0 0 32 32"><path d="M16.001 3C9.373 3 4 8.373 4 15.001c0 2.386.688 4.68 1.99 6.664L4 29l7.5-1.958a11.94 11.94 0 0 0 4.5.897h.003c6.628 0 12-5.373 12-12.001C28.003 8.373 22.63 3 16.001 3zm0 21.6a9.55 9.55 0 0 1-4.87-1.33l-.35-.207-3.62.945.966-3.53-.228-.363a9.56 9.56 0 0 1-1.47-5.113c0-5.29 4.31-9.6 9.6-9.6 5.29 0 9.6 4.31 9.6 9.6 0 5.29-4.31 9.598-9.628 9.598zm5.256-7.187c-.288-.144-1.703-.84-1.966-.936-.264-.096-.456-.144-.648.144-.192.288-.744.936-.912 1.128-.168.192-.336.216-.624.072-.288-.144-1.215-.448-2.314-1.428-.856-.763-1.434-1.706-1.602-1.994-.168-.288-.018-.444.126-.588.13-.13.288-.336.432-.504.144-.168.192-.288.288-.48.096-.192.048-.36-.024-.504-.072-.144-.648-1.56-.888-2.136-.234-.564-.472-.487-.648-.496-.168-.008-.36-.01-.552-.01a1.06 1.06 0 0 0-.768.36c-.264.288-1.008.984-1.008 2.4 0 1.416 1.032 2.784 1.176 2.976.144.192 2.03 3.096 4.914 4.34.687.297 1.222.474 1.64.606.689.219 1.316.188 1.812.114.553-.083 1.703-.696 1.943-1.369.24-.672.24-1.248.168-1.368-.072-.12-.264-.192-.552-.336z" fill="currentColor"/></svg>
   <span data-es="Suscribite al informe semanal">Suscribite al informe semanal</span><span data-en="Subscribe to the weekly report" style="display:none">Subscribe to the weekly report</span>
 </a>

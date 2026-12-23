@@ -12,7 +12,7 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AL30 — Bonar 2030 — Trade Abierto — Nomad Capital</title>
+<title>AL30 — Bonar 2030 — Trade Cerrado — Nomad Capital</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
@@ -127,52 +127,102 @@ footer { background: var(--navy2); border-top: 1px solid rgba(232,213,163,0.08);
 </nav>
 
 <div class="page-hero">
-  <div class="status-badge" id="statusBadge" style="color:#4A8B6A;border-color:rgba(74,139,106,0.4)"><span class="status-dot" style="background:#4A8B6A"></span><span data-es="Trade abierto">Trade abierto</span><span data-en="Open trade" style="display:none">Open trade</span></div>
+  <div class="status-badge"><span class="status-dot"></span><span data-es="Trade cerrado">Trade cerrado</span><span data-en="Closed trade" style="display:none">Closed trade</span></div>
   <h1><em>AL30</em><br>Bonar 2030 · De pesos a dólares</h1>
   <p class="page-hero-sub">
-    <span data-es="Rotación desde posiciones en pesos (caución, plazos fijos, Lecaps) al Bonar 2030 (AL30), comprado en pesos y mantenido hasta el 31/12/2027 para cobrar los dos pagos de 2027: u$s16,45 cada 100 VN originales, el 35% del capital.">Rotación desde posiciones en pesos (caución, plazos fijos, Lecaps) al Bonar 2030 (AL30), comprado en pesos y mantenido hasta el 31/12/2027 para cobrar los dos pagos de 2027: u$s16,45 cada 100 VN originales, el 35% del capital.</span><span data-en="Rotation from peso positions (overnight repo, time deposits, Lecaps) into the Bonar 2030 (AL30), bought in pesos and held until 12/31/2027 to collect both 2027 payments: u$s16.45 per 100 original face value, 35% of the capital." style="display:none">Rotation from peso positions (overnight repo, time deposits, Lecaps) into the Bonar 2030 (AL30), bought in pesos and held until 12/31/2027 to collect both 2027 payments: u$s16.45 per 100 original face value, 35% of the capital.</span>
+    <span data-es="Rotación desde posiciones en pesos (caución, plazos fijos, Lecaps) al Bonar 2030 (AL30), comprado en pesos con horizonte a fin de 2027. La TIR comprimió a 13,5% en 27 días y se tomó la ganancia por anticipado, sin esperar los pagos de 2027.">Rotación desde posiciones en pesos (caución, plazos fijos, Lecaps) al Bonar 2030 (AL30), comprado en pesos con horizonte a fin de 2027. La TIR comprimió a 13,5% en 27 días y se tomó la ganancia por anticipado, sin esperar los pagos de 2027.</span><span data-en="Rotation from peso positions (overnight repo, time deposits, Lecaps) into the Bonar 2030 (AL30), bought in pesos with an end-2027 horizon. The yield compressed to 13.5% in 27 days and the gain was taken early, without waiting for the 2027 payments." style="display:none">Rotation from peso positions (overnight repo, time deposits, Lecaps) into the Bonar 2030 (AL30), bought in pesos with an end-2027 horizon. The yield compressed to 13.5% in 27 days and the gain was taken early, without waiting for the 2027 payments.</span>
   </p>
   <div class="date-range">
-    <span data-es="Implementado: 25 de noviembre de 2026 &nbsp;→&nbsp; En curso &nbsp;·&nbsp; horizonte 31/12/2027">Implementado: 25 de noviembre de 2026 &nbsp;→&nbsp; En curso &nbsp;·&nbsp; horizonte 31/12/2027</span><span data-en="Implemented: November 25, 2026 &nbsp;→&nbsp; Ongoing &nbsp;·&nbsp; horizon 12/31/2027" style="display:none">Implemented: November 25, 2026 &nbsp;→&nbsp; Ongoing &nbsp;·&nbsp; horizon 12/31/2027</span>
+    <span data-es="Implementado: 25 de noviembre de 2026 &nbsp;→&nbsp; Cerrado: 22 de diciembre de 2026 &nbsp;·&nbsp; 27 días">Implementado: 25 de noviembre de 2026 &nbsp;→&nbsp; Cerrado: 22 de diciembre de 2026 &nbsp;·&nbsp; 27 días</span><span data-en="Implemented: November 25, 2026 &nbsp;→&nbsp; Closed: December 22, 2026 &nbsp;·&nbsp; 27 days" style="display:none">Implemented: November 25, 2026 &nbsp;→&nbsp; Closed: December 22, 2026 &nbsp;·&nbsp; 27 days</span>
   </div>
 </div>
 
 <div class="kpi-strip">
   <div class="kpi-block main">
     <div class="kpi-label"><span data-es="Retorno total de la posición">Retorno total de la posición</span><span data-en="Total position return" style="display:none">Total position return</span></div>
-    <div class="kpi-value" id="kpiTotal">—</div>
-    <div class="kpi-sub"><span data-es="precio + cobros vs costo de entrada">precio + cobros vs costo de entrada</span><span data-en="price + payments vs entry cost" style="display:none">price + payments vs entry cost</span></div>
+    <div class="kpi-value pos">+11.74%</div>
+    <div class="kpi-sub"><span data-es="vs precio de entrada del 25/11/2026">vs precio de entrada del 25/11/2026</span><span data-en="vs 11/25/2026 entry price" style="display:none">vs 11/25/2026 entry price</span></div>
   </div>
   <div class="kpi-block">
-    <div class="kpi-label"><span data-es="Variación de hoy">Variación de hoy</span><span data-en="Today's change" style="display:none">Today's change</span></div>
-    <div class="kpi-value" id="kpiHoy">—</div>
-    <div class="kpi-sub"><span data-es="vs cierre anterior">vs cierre anterior</span><span data-en="vs previous close" style="display:none">vs previous close</span></div>
+    <div class="kpi-label"><span data-es="Precio de entrada">Precio de entrada</span><span data-en="Entry price" style="display:none">Entry price</span></div>
+    <div class="kpi-value">47,52</div>
+    <div class="kpi-sub"><span data-es="u$s cada 100 VN · TIR 20,6%">u$s cada 100 VN · TIR 20,6%</span><span data-en="u$s per 100 VN · yield 20.6%" style="display:none">u$s per 100 VN · yield 20.6%</span></div>
   </div>
   <div class="kpi-block">
-    <div class="kpi-label"><span data-es="TIR a precio de mercado">TIR a precio de mercado</span><span data-en="Yield at market price" style="display:none">Yield at market price</span></div>
-    <div class="kpi-value" id="kpiTir">—</div>
-    <div class="kpi-sub"><span data-es="a vencimiento · entrada 20,6%">a vencimiento · entrada 20,6%</span><span data-en="to maturity · entry 20.6%" style="display:none">to maturity · entry 20.6%</span></div>
+    <div class="kpi-label"><span data-es="Precio de salida">Precio de salida</span><span data-en="Exit price" style="display:none">Exit price</span></div>
+    <div class="kpi-value">53,10</div>
+    <div class="kpi-sub"><span data-es="u$s cada 100 VN · cierre 22/12 · TIR 13,5%">u$s cada 100 VN · cierre 22/12 · TIR 13,5%</span><span data-en="u$s per 100 VN · 12/22 close · yield 13.5%" style="display:none">u$s per 100 VN · 12/22 close · yield 13.5%</span></div>
   </div>
   <div class="kpi-block">
-    <div class="kpi-label"><span data-es="Próximo cobro">Próximo cobro</span><span data-en="Next payment" style="display:none">Next payment</span></div>
-    <div class="kpi-value" id="kpiCobro">—</div>
-    <div class="kpi-sub"><span data-es="días · 9/1/2027 · u$s8,24 cada 100 VN">días · 9/1/2027 · u$s8,24 cada 100 VN</span><span data-en="days · 1/9/2027 · u$s8.24 per 100 VN" style="display:none">days · 1/9/2027 · u$s8.24 per 100 VN</span></div>
+    <div class="kpi-label"><span data-es="Ganancia por 100 VN">Ganancia por 100 VN</span><span data-en="Gain per 100 VN" style="display:none">Gain per 100 VN</span></div>
+    <div class="kpi-value pos">+5,58</div>
+    <div class="kpi-sub"><span data-es="u$s · sin cobros en el período">u$s · sin cobros en el período</span><span data-en="u$s · no payments in the period" style="display:none">u$s · no payments in the period</span></div>
   </div>
 </div>
 
 <main>
-  <div class="section-eyebrow"><span data-es="Evolución diaria de rendimiento">Evolución diaria de rendimiento</span><span data-en="Daily performance evolution" style="display:none">Daily performance evolution</span></div>
+  <div class="section-eyebrow"><span data-es="Evolución de la posición">Evolución de la posición</span><span data-en="Position performance" style="display:none">Position performance</span></div>
   <div class="chart-card">
     <div class="chart-header">
-      <div class="chart-title"><span data-es="Rendimiento de la posición">Rendimiento de la posición</span><span data-en="Position performance" style="display:none">Position performance</span> <em>(base 100 = 25/11/2026)</em></div>
+      <div class="chart-title"><span data-es="Performance diaria">Performance diaria</span><span data-en="Daily performance" style="display:none">Daily performance</span> <em>(base 100 = 25/11/2026)</em></div>
       <div class="legend">
-        <div class="leg"><div class="leg-dot" style="background:#4A8B6A"></div><span data-es="Valor de la posición">Valor de la posición</span><span data-en="Position value" style="display:none">Position value</span></div>
+        <div class="leg"><div class="leg-dot" style="background:#4A8B6A"></div><span data-es="Posición">Posición</span><span data-en="Position" style="display:none">Position</span></div>
+        <div class="leg"><div class="leg-dot" style="background:#C9A96E"></div>GD30</div>
       </div>
     </div>
     <div class="chart-wrap"><canvas id="chart"></canvas></div>
   </div>
 
-  <div class="section-eyebrow"><span data-es="Condiciones de la operación">Condiciones de la operación</span><span data-en="Trade terms" style="display:none">Trade terms</span></div>
+  <div class="section-eyebrow"><span data-es="Riesgo y resultado">Riesgo y resultado</span><span data-en="Risk and result" style="display:none">Risk and result</span></div>
+  <table class="bench-table">
+    <thead>
+      <tr>
+        <th><span data-es="Métrica">Métrica</span><span data-en="Metric" style="display:none">Metric</span></th>
+        <th><span data-es="Posición">Posición</span><span data-en="Position" style="display:none">Position</span></th>
+        <th>GD30</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="highlight">
+        <td class="label"><span data-es="Retorno total">Retorno total</span><span data-en="Total return" style="display:none">Total return</span></td>
+        <td class="pos">+11.74%</td>
+        <td class="pos">+12.84%</td>
+      </tr>
+      <tr>
+        <td class="label"><span data-es="TIR de entrada → salida">TIR de entrada → salida</span><span data-en="Entry → exit yield" style="display:none">Entry → exit yield</span></td>
+        <td>20,6% → 13,5%</td>
+        <td>22,7% → 14,7%</td>
+      </tr>
+      <tr class="highlight">
+        <td class="label"><span data-es="Volatilidad anualizada">Volatilidad anualizada</span><span data-en="Annualized volatility" style="display:none">Annualized volatility</span></td>
+        <td>15,77%</td>
+        <td>17,81%</td>
+      </tr>
+      <tr>
+        <td class="label"><span data-es="Máxima caída (drawdown)">Máxima caída (drawdown)</span><span data-en="Maximum drawdown" style="display:none">Maximum drawdown</span></td>
+        <td class="neg">−1,87%</td>
+        <td class="neg">−1,48%</td>
+      </tr>
+      <tr class="highlight">
+        <td class="label"><span data-es="Mejor día">Mejor día</span><span data-en="Best day" style="display:none">Best day</span></td>
+        <td class="pos">+2,62%</td>
+        <td class="pos">+2,48%</td>
+      </tr>
+      <tr>
+        <td class="label"><span data-es="Peor día">Peor día</span><span data-en="Worst day" style="display:none">Worst day</span></td>
+        <td class="neg">−1,23%</td>
+        <td class="neg">−0,82%</td>
+      </tr>
+      <tr class="highlight">
+        <td class="label"><span data-es="Ruedas positivas">Ruedas positivas</span><span data-en="Up days" style="display:none">Up days</span></td>
+        <td>12 / 18</td>
+        <td>11 / 18</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="disclaimer" style="margin-top:0.8rem;border-top:0;padding-top:0"><span data-es="Métricas sobre cierres diarios entre el 25/11 y el 22/12/2026 (18 variaciones diarias). No se informa Sharpe: en 27 días la anualización no es representativa. La columna de referencia es la otra idea de renta fija lanzada el mismo día, medida con la misma metodología.">Métricas sobre cierres diarios entre el 25/11 y el 22/12/2026 (18 variaciones diarias). No se informa Sharpe: en 27 días la anualización no es representativa. La columna de referencia es la otra idea de renta fija lanzada el mismo día, medida con la misma metodología.</span><span data-en="Metrics based on daily closes between 11/25 and 12/22/2026 (18 daily changes). Sharpe ratio is not reported: annualizing over 27 days is not representative. The reference column is the other fixed-income idea launched the same day, measured with the same methodology." style="display:none">Metrics based on daily closes between 11/25 and 12/22/2026 (18 daily changes). Sharpe ratio is not reported: annualizing over 27 days is not representative. The reference column is the other fixed-income idea launched the same day, measured with the same methodology.</span></p>
+
+  <div class="section-eyebrow" style="margin-top:2.5rem"><span data-es="Condiciones de la operación">Condiciones de la operación</span><span data-en="Trade terms" style="display:none">Trade terms</span></div>
   <table class="bench-table">
     <thead>
       <tr>
@@ -186,139 +236,28 @@ footer { background: var(--navy2); border-top: 1px solid rgba(232,213,163,0.08);
         <td>Bonar 2030 · AL30 / AL30D / AL30C · <span data-es="ley argentina">ley argentina</span><span data-en="Argentine law" style="display:none">Argentine law</span></td>
       </tr>
       <tr>
-        <td class="label"><span data-es="Precio de entrada">Precio de entrada</span><span data-en="Entry price" style="display:none">Entry price</span></td>
-        <td><span data-es="u$s47,52 (AL30D, cierre 24/11) · $80.390 al MEP implícito de $1.692">u$s47,52 (AL30D, cierre 24/11) · $80.390 al MEP implícito de $1.692</span><span data-en="u$s47.52 (AL30D, 11/24 close) · $80,390 at the implied MEP of $1,692" style="display:none">u$s47.52 (AL30D, 11/24 close) · $80,390 at the implied MEP of $1,692</span></td>
+        <td class="label"><span data-es="Entrada">Entrada</span><span data-en="Entry" style="display:none">Entry</span></td>
+        <td><span data-es="Precio único de u$s47,52 (AL30D, cierre 24/11/2026), equivalente a $80.390 al MEP implícito de $1.692">Precio único de u$s47,52 (AL30D, cierre 24/11/2026), equivalente a $80.390 al MEP implícito de $1.692</span><span data-en="Single price of u$s47.52 (AL30D, 11/24/2026 close), equivalent to $80,390 at the implied MEP of $1,692" style="display:none">Single price of u$s47.52 (AL30D, 11/24/2026 close), equivalent to $80,390 at the implied MEP of $1,692</span></td>
       </tr>
       <tr class="highlight">
-        <td class="label"><span data-es="TIR de entrada">TIR de entrada</span><span data-en="Entry yield" style="display:none">Entry yield</span></td>
-        <td>20,6%</td>
+        <td class="label"><span data-es="Salida">Salida</span><span data-en="Exit" style="display:none">Exit</span></td>
+        <td><span data-es="Cierre de AL30D (BYMA) del 22/12/2026: u$s53,10 cada 100 VN originales, con TIR de 13,5%, dentro del rango de salida previsto (12-15%)">Cierre de AL30D (BYMA) del 22/12/2026: u$s53,10 cada 100 VN originales, con TIR de 13,5%, dentro del rango de salida previsto (12-15%)</span><span data-en="AL30D (BYMA) close on 12/22/2026: u$s53.10 per 100 original face value, with a 13.5% yield, within the planned exit range (12-15%)" style="display:none">AL30D (BYMA) close on 12/22/2026: u$s53.10 per 100 original face value, with a 13.5% yield, within the planned exit range (12-15%)</span></td>
       </tr>
       <tr>
         <td class="label"><span data-es="Valoración del seguimiento">Valoración del seguimiento</span><span data-en="Tracking valuation" style="display:none">Tracking valuation</span></td>
         <td><span data-es="Cierre diario de AL30D (BYMA, MEP), u$s cada 100 VN originales">Cierre diario de AL30D (BYMA, MEP), u$s cada 100 VN originales</span><span data-en="AL30D daily close (BYMA, MEP), u$s per 100 original face value" style="display:none">AL30D daily close (BYMA, MEP), u$s per 100 original face value</span></td>
       </tr>
       <tr class="highlight">
-        <td class="label"><span data-es="Cobros 2027">Cobros 2027</span><span data-en="2027 payments" style="display:none">2027 payments</span></td>
-        <td><span data-es="9/1: u$s8,24 · 9/7: u$s8,21 cada 100 VN">9/1: u$s8,24 · 9/7: u$s8,21 cada 100 VN</span><span data-en="1/9: u$s8.24 · 7/9: u$s8.21 per 100 VN" style="display:none">1/9: u$s8.24 · 7/9: u$s8.21 per 100 VN</span></td>
-      </tr>
-      <tr>
-        <td class="label"><span data-es="Entrada">Entrada</span><span data-en="Entry" style="display:none">Entry</span></td>
-        <td><span data-es="Precio único de u$s47,52 (AL30D, cierre 24/11) para todo el seguimiento; no se computan compras escalonadas">Precio único de u$s47,52 (AL30D, cierre 24/11) para todo el seguimiento; no se computan compras escalonadas</span><span data-en="Single price of u$s47.52 (AL30D, 11/24 close) for the whole tracking; staggered purchases are not computed" style="display:none">Single price of u$s47.52 (AL30D, 11/24 close) for the whole tracking; staggered purchases are not computed</span></td>
-      </tr>
-      <tr class="highlight">
-        <td class="label"><span data-es="Salida">Salida</span><span data-en="Exit" style="display:none">Exit</span></td>
-        <td><span data-es="TIR de 12-15% (precio ~u$s52-54) o revisión de la tesis ante cambios en la deuda de ley local">TIR de 12-15% (precio ~u$s52-54) o revisión de la tesis ante cambios en la deuda de ley local</span><span data-en="12-15% yield (price ~u$s52-54) or thesis review on any change to local-law debt" style="display:none">12-15% yield (price ~u$s52-54) or thesis review on any change to local-law debt</span></td>
+        <td class="label"><span data-es="Cobros recibidos">Cobros recibidos</span><span data-en="Payments received" style="display:none">Payments received</span></td>
+        <td><span data-es="Ninguno: el primer pago (9/1/2027) quedó pendiente al cerrar">Ninguno: el primer pago (9/1/2027) quedó pendiente al cerrar</span><span data-en="None: the first payment (1/9/2027) was still pending at close" style="display:none">None: the first payment (1/9/2027) was still pending at close</span></td>
       </tr>
     </tbody>
   </table>
-
-  <div class="section-eyebrow" style="margin-top:2.5rem"><span data-es="Escenarios al 31/12/2027">Escenarios al 31/12/2027</span><span data-en="Scenarios at 12/31/2027" style="display:none">Scenarios at 12/31/2027</span></div>
-  <table class="bench-table">
-    <thead>
-      <tr>
-        <th><span data-es="Escenario">Escenario</span><span data-en="Scenario" style="display:none">Scenario</span></th>
-        <th><span data-es="TIR de salida">TIR de salida</span><span data-en="Exit yield" style="display:none">Exit yield</span></th>
-        <th><span data-es="Precio de salida">Precio de salida</span><span data-en="Exit price" style="display:none">Exit price</span></th>
-        <th><span data-es="Resultado">Resultado</span><span data-en="Result" style="display:none">Result</span></th>
-        <th><span data-es="Anualizado">Anualizado</span><span data-en="Annualized" style="display:none">Annualized</span></th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr class="highlight">
-        <td class="label"><span data-es="Vuelta a niveles de comienzos de noviembre">Vuelta a niveles de comienzos de noviembre</span><span data-en="Back to early-November levels" style="display:none">Back to early-November levels</span></td>
-        <td>15,0%</td>
-        <td>u$s41,76</td>
-        <td class="pos">+22,5%</td>
-        <td class="pos">+20,3%</td>
-      </tr>
-      <tr>
-        <td class="label"><span data-es="TIR estable">TIR estable</span><span data-en="Stable yield" style="display:none">Stable yield</span></td>
-        <td>20,6%</td>
-        <td>u$s39,55</td>
-        <td class="pos">+17,9%</td>
-        <td class="pos">+16,1%</td>
-      </tr>
-      <tr class="highlight">
-        <td class="label"><span data-es="Estrés moderado">Estrés moderado</span><span data-en="Moderate stress" style="display:none">Moderate stress</span></td>
-        <td>30,0%</td>
-        <td>u$s36,42</td>
-        <td class="pos">+11,3%</td>
-        <td class="pos">+10,2%</td>
-      </tr>
-      <tr>
-        <td class="label"><span data-es="Estrés severo">Estrés severo</span><span data-en="Severe stress" style="display:none">Severe stress</span></td>
-        <td>40,0%</td>
-        <td>u$s33,70</td>
-        <td class="pos">+5,5%</td>
-        <td class="pos">+5,0%</td>
-      </tr>
-      <tr class="highlight">
-        <td class="label"><span data-es="Equilibrio">Equilibrio</span><span data-en="Break-even" style="display:none">Break-even</span></td>
-        <td>51,9%</td>
-        <td>u$s31,07</td>
-        <td>0,0%</td>
-        <td>0,0%</td>
-      </tr>
-      <tr>
-        <td class="label"><span data-es="Máximo histórico (oct-2023)">Máximo histórico (oct-2023)</span><span data-en="All-time high yield (Oct-2023)" style="display:none">All-time high yield (Oct-2023)</span></td>
-        <td>60,8%</td>
-        <td>u$s29,44</td>
-        <td class="neg">−3,4%</td>
-        <td class="neg">−3,1%</td>
-      </tr>
-    </tbody>
-  </table>
-  <p class="disclaimer" style="margin-top:0.8rem;border-top:0;padding-top:0"><span data-es="Valor total = cobros de 2027 (u$s16,45) + precio de salida, cada 100 VN originales. Compra a u$s47,52. Sin reinversión, comisiones ni costos de custodia.">Valor total = cobros de 2027 (u$s16,45) + precio de salida, cada 100 VN originales. Compra a u$s47,52. Sin reinversión, comisiones ni costos de custodia.</span><span data-en="Total value = 2027 payments (u$s16.45) + exit price, per 100 original face value. Purchase at u$s47.52. No reinvestment, commissions or custody costs." style="display:none">Total value = 2027 payments (u$s16.45) + exit price, per 100 original face value. Purchase at u$s47.52. No reinvestment, commissions or custody costs.</span></p>
-
-  <div class="section-eyebrow" style="margin-top:2.5rem"><span data-es="AL30 vs. caución: dólar MEP de equilibrio al 31/12/2027">AL30 vs. caución: dólar MEP de equilibrio al 31/12/2027</span><span data-en="AL30 vs. overnight repo: break-even MEP dollar at 12/31/2027" style="display:none">AL30 vs. overnight repo: break-even MEP dollar at 12/31/2027</span></div>
-  <table class="bench-table">
-    <thead>
-      <tr>
-        <th><span data-es="Escenario AL30">Escenario AL30</span><span data-en="AL30 scenario" style="display:none">AL30 scenario</span></th>
-        <th><span data-es="Resultado en u$s">Resultado en u$s</span><span data-en="Result in u$s" style="display:none">Result in u$s</span></th>
-        <th><span data-es="MEP de equilibrio">MEP de equilibrio</span><span data-en="Break-even MEP" style="display:none">Break-even MEP</span></th>
-        <th><span data-es="Suba del MEP necesaria">Suba del MEP necesaria</span><span data-en="Required MEP rise" style="display:none">Required MEP rise</span></th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr class="highlight">
-        <td class="label"><span data-es="TIR de salida 15%">TIR de salida 15%</span><span data-en="15% exit yield" style="display:none">15% exit yield</span></td>
-        <td class="pos">+22,5%</td>
-        <td>$1.732</td>
-        <td>+2,4%</td>
-      </tr>
-      <tr>
-        <td class="label"><span data-es="TIR estable (20,6%)">TIR estable (20,6%)</span><span data-en="Stable yield (20.6%)" style="display:none">Stable yield (20.6%)</span></td>
-        <td class="pos">+17,9%</td>
-        <td>$1.799</td>
-        <td>+6,4%</td>
-      </tr>
-      <tr class="highlight">
-        <td class="label"><span data-es="TIR de salida 30%">TIR de salida 30%</span><span data-en="30% exit yield" style="display:none">30% exit yield</span></td>
-        <td class="pos">+11,3%</td>
-        <td>$1.906</td>
-        <td>+12,7%</td>
-      </tr>
-      <tr>
-        <td class="label"><span data-es="TIR de salida 40%">TIR de salida 40%</span><span data-en="40% exit yield" style="display:none">40% exit yield</span></td>
-        <td class="pos">+5,5%</td>
-        <td>$2.011</td>
-        <td>+18,9%</td>
-      </tr>
-      <tr class="highlight">
-        <td class="label"><span data-es="Máximo histórico (60,8%)">Máximo histórico (60,8%)</span><span data-en="All-time high yield (60.8%)" style="display:none">All-time high yield (60.8%)</span></td>
-        <td class="neg">−3,4%</td>
-        <td>$2.196</td>
-        <td>+29,8%</td>
-      </tr>
-    </tbody>
-  </table>
-  <p class="disclaimer" style="margin-top:0.8rem;border-top:0;padding-top:0"><span data-es="MEP de equilibrio: dólar al 31/12/2027 al que el AL30 comprado en pesos rinde lo mismo que una caución renovada al 20,6% TNA (+25,4% en pesos en 401 días). MEP de partida: $1.692.">MEP de equilibrio: dólar al 31/12/2027 al que el AL30 comprado en pesos rinde lo mismo que una caución renovada al 20,6% TNA (+25,4% en pesos en 401 días). MEP de partida: $1.692.</span><span data-en="Break-even MEP: dollar rate at 12/31/2027 at which the AL30 bought in pesos yields the same as an overnight repo renewed at 20.6% APR (+25.4% in pesos over 401 days). Starting MEP: $1,692." style="display:none">Break-even MEP: dollar rate at 12/31/2027 at which the AL30 bought in pesos yields the same as an overnight repo renewed at 20.6% APR (+25.4% in pesos over 401 days). Starting MEP: $1,692.</span></p>
 
   <p style="margin:2rem 0 0"><a href="trade_idea_al30.html" style="font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--sage-lt,#4A8B6A);text-decoration:none;border-bottom:1px solid rgba(61,107,82,0.3);padding-bottom:2px"><span data-es="Ver informe completo de la idea →">Ver informe completo de la idea →</span><span data-en="View the full trade idea report →" style="display:none">View the full trade idea report →</span></a></p>
 
   <p class="disclaimer">
-    <span data-es="Este tracker tiene carácter exclusivamente informativo y no constituye asesoramiento de inversión, legal ni impositivo, ni una oferta o recomendación personalizada. El rendimiento se calcula con el cierre diario de AL30D en BYMA (u$s cada 100 VN originales, dólar MEP) contra el precio de referencia de u$s47,52 (cierre del 24/11/2026), y suma los cobros de capital e intereses a medida que se perciben; no refleja el resultado en pesos de la rotación desde caución ni el tipo de cambio efectivo de cada cliente. No incluye comisiones, custodia, impuestos ni reinversión. Los escenarios son hipotéticos y dependen de supuestos que pueden no cumplirse, incluido el pago en término de los servicios de deuda; los resultados simulados no garantizan resultados futuros. El AL30 es deuda de ley argentina y está sujeto al riesgo de cambios unilaterales de condiciones. Nomad Capital · CNV Lic. N°1073.">Este tracker tiene carácter exclusivamente informativo y no constituye asesoramiento de inversión, legal ni impositivo, ni una oferta o recomendación personalizada. El rendimiento se calcula con el cierre diario de AL30D en BYMA (u$s cada 100 VN originales, dólar MEP) contra el precio de referencia de u$s47,52 (cierre del 24/11/2026), y suma los cobros de capital e intereses a medida que se perciben; no refleja el resultado en pesos de la rotación desde caución ni el tipo de cambio efectivo de cada cliente. No incluye comisiones, custodia, impuestos ni reinversión. Los escenarios son hipotéticos y dependen de supuestos que pueden no cumplirse, incluido el pago en término de los servicios de deuda; los resultados simulados no garantizan resultados futuros. El AL30 es deuda de ley argentina y está sujeto al riesgo de cambios unilaterales de condiciones. Nomad Capital · CNV Lic. N°1073.</span><span data-en="This tracker is for informational purposes only and does not constitute investment, legal or tax advice, nor a personalized offer or recommendation. Performance is calculated using the daily close of AL30D on BYMA (u$s per 100 original face value, MEP dollar) against the reference price of u$s47.52 (11/24/2026 close), and adds principal and interest payments as they are received; it does not reflect the peso result of rotating out of overnight repo nor each client's effective exchange rate. It excludes commissions, custody, taxes and reinvestment. Scenarios are hypothetical and depend on assumptions that may not hold, including timely payment of debt service; simulated results do not guarantee future results. The AL30 is Argentine-law debt and is subject to the risk of unilateral changes to its terms. Nomad Capital · CNV Lic. No. 1073." style="display:none">This tracker is for informational purposes only and does not constitute investment, legal or tax advice, nor a personalized offer or recommendation. Performance is calculated using the daily close of AL30D on BYMA (u$s per 100 original face value, MEP dollar) against the reference price of u$s47.52 (11/24/2026 close), and adds principal and interest payments as they are received; it does not reflect the peso result of rotating out of overnight repo nor each client's effective exchange rate. It excludes commissions, custody, taxes and reinvestment. Scenarios are hypothetical and depend on assumptions that may not hold, including timely payment of debt service; simulated results do not guarantee future results. The AL30 is Argentine-law debt and is subject to the risk of unilateral changes to its terms. Nomad Capital · CNV Lic. No. 1073.</span>
+    <span data-es="Este informe tiene carácter exclusivamente informativo y no constituye asesoramiento de inversión, legal ni impositivo, ni una oferta o recomendación personalizada. El rendimiento se calcula con el cierre diario de AL30D en BYMA (u$s cada 100 VN originales, dólar MEP) contra el precio de referencia de u$s47,52 (cierre del 24/11/2026); no refleja el resultado en pesos de la rotación desde caución ni el tipo de cambio efectivo de cada cliente. Excluye comisiones, custodia, impuestos y reinversión. Los resultados pasados no garantizan resultados futuros. El AL30 es deuda de ley argentina y está sujeto al riesgo de cambios unilaterales en sus condiciones. Nomad Capital · CNV Lic. N°1073.">Este informe tiene carácter exclusivamente informativo y no constituye asesoramiento de inversión, legal ni impositivo, ni una oferta o recomendación personalizada. El rendimiento se calcula con el cierre diario de AL30D en BYMA (u$s cada 100 VN originales, dólar MEP) contra el precio de referencia de u$s47,52 (cierre del 24/11/2026); no refleja el resultado en pesos de la rotación desde caución ni el tipo de cambio efectivo de cada cliente. Excluye comisiones, custodia, impuestos y reinversión. Los resultados pasados no garantizan resultados futuros. El AL30 es deuda de ley argentina y está sujeto al riesgo de cambios unilaterales en sus condiciones. Nomad Capital · CNV Lic. N°1073.</span><span data-en="This report is for informational purposes only and does not constitute investment, legal or tax advice, nor a personalized offer or recommendation. Performance is calculated using the daily close of AL30D on BYMA (u$s per 100 original face value, MEP dollar) against the reference price of u$s47.52 (11/24/2026 close); it does not reflect the peso result of rotating out of overnight repo nor each client's effective exchange rate. It excludes commissions, custody, taxes and reinvestment. Past results do not guarantee future results. The AL30 is Argentine-law debt and is subject to the risk of unilateral changes to its terms. Nomad Capital · CNV Lic. No. 1073." style="display:none">This report is for informational purposes only and does not constitute investment, legal or tax advice, nor a personalized offer or recommendation. Performance is calculated using the daily close of AL30D on BYMA (u$s per 100 original face value, MEP dollar) against the reference price of u$s47.52 (11/24/2026 close); it does not reflect the peso result of rotating out of overnight repo nor each client's effective exchange rate. It excludes commissions, custody, taxes and reinvestment. Past results do not guarantee future results. The AL30 is Argentine-law debt and is subject to the risk of unilateral changes to its terms. Nomad Capital · CNV Lic. No. 1073.</span>
   </p>
 </main>
 
@@ -326,69 +265,32 @@ footer { background: var(--navy2); border-top: 1px solid rgba(232,213,163,0.08);
   <div class="footer-left">Nomad Capital</div>
   <div class="footer-right">
     CNV Licencia N°1073 · nomadcapital.com.ar<br>
-    <span data-es="Trade abierto · Documento de uso interno">Trade cerrado · Documento de uso interno</span><span data-en="Open trade · Internal use document" style="display:none">Closed trade · Internal use document</span>
+    <span data-es="Trade cerrado · Documento de uso interno">Trade cerrado · Documento de uso interno</span><span data-en="Closed trade · Internal use document" style="display:none">Closed trade · Internal use document</span>
   </div>
 </footer>
 
 <script>
-const SUPABASE_URL = "https://mtdezblfhjiuvkleekbz.supabase.co";
-const SUPABASE_KEY = "sb_publishable_fA7oaY8dUrNXuL3Xz8uhUw_fU9tTHah";
-const ESTRATEGIA = "al30_pesos_2027";
-const FECHA_PROX_COBRO = new Date(2027, 0, 9);
-
-let chartInstance = null;
-const fmtPct = v => (v >= 0 ? '+' : '') + v.toFixed(2) + '%';
-
-async function cargarDatos() {
-  const url = `${SUPABASE_URL}/rest/v1/bond_tracker?select=fecha,pnl_pct,tir&estrategia=eq.${ESTRATEGIA}&order=fecha.asc`;
-  const resp = await fetch(url, { headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` } });
-  if (!resp.ok) throw new Error("No se pudo conectar a Supabase (" + resp.status + ")");
-  return await resp.json();
-}
-
-function actualizarKPIs(filas) {
-  const ult = filas[filas.length - 1];
-  const total = parseFloat(ult.pnl_pct);
-  const prev = filas.length > 1 ? 100 + parseFloat(filas[filas.length - 2].pnl_pct) : 100;
-  const hoy = ((100 + total) / prev - 1) * 100;
-  const elTotal = document.getElementById('kpiTotal');
-  elTotal.textContent = fmtPct(total);
-  elTotal.className = 'kpi-value ' + (total >= 0 ? 'pos' : 'neg');
-  const elHoy = document.getElementById('kpiHoy');
-  elHoy.textContent = fmtPct(hoy);
-  elHoy.className = 'kpi-value ' + (hoy >= 0 ? 'pos' : 'neg');
-  document.getElementById('kpiTir').textContent = ult.tir !== null ? parseFloat(ult.tir).toFixed(1) + '%' : '—';
-  const dias = Math.max(0, Math.round((FECHA_PROX_COBRO - new Date()) / 86400000));
-  document.getElementById('kpiCobro').textContent = dias;
-  const badge = document.getElementById('statusBadge');
-  const color = total >= 0 ? '#4A8B6A' : '#8B3A3A';
-  badge.style.color = color; badge.style.borderColor = color + '66';
-  badge.querySelector('.status-dot').style.background = color;
-}
-
-function dibujarChart(labels, portfolio) {
-  if (chartInstance) chartInstance.destroy();
-  chartInstance = new Chart(document.getElementById('chart').getContext('2d'), {
-    type: 'line',
-    data: { labels, datasets: [{ label: 'Posición', data: portfolio, borderColor: '#4A8B6A', backgroundColor: 'rgba(74,139,106,0.08)', borderWidth: 2.5, pointRadius: 3, pointHoverRadius: 5, fill: true, tension: 0.2 }] },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      interaction: { mode: 'index', intersect: false },
-      plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => `${c.dataset.label}: ${c.parsed.y.toFixed(2)} (${(c.parsed.y-100)>=0?'+':''}${(c.parsed.y-100).toFixed(2)}%)` } } },
-      scales: {
-        x: { grid: { display: false }, ticks: { color: '#6a6a5a', font: { family: "'Outfit', sans-serif", size: 11 }, maxTicksLimit: 10 } },
-        y: { grid: { color: 'rgba(0,0,0,0.04)' }, ticks: { color: '#6a6a5a', font: { family: "'Outfit', sans-serif", size: 11 }, callback: v => v.toFixed(1) } }
-      }
+const labelsES = ['Entrada', '25/11', '26/11', '27/11', '30/11', '01/12', '02/12', '03/12', '04/12', '07/12', '09/12', '10/12', '11/12', '14/12', '15/12', '16/12', '17/12', '18/12', '21/12', '22/12'];
+const labelsEN = ['Entry', '25/11', '26/11', '27/11', '30/11', '01/12', '02/12', '03/12', '04/12', '07/12', '09/12', '10/12', '11/12', '14/12', '15/12', '16/12', '17/12', '18/12', '21/12', '22/12'];
+const labels = (window.currentLang === 'en') ? labelsEN : labelsES;
+const portfolio = [100.0, 103.114, 103.956, 104.398, 103.641, 103.556, 104.588, 105.619, 107.071, 107.071, 107.765, 107.976, 106.902, 105.955, 107.281, 108.586, 111.427, 110.059, 111.406, 111.742];
+const other = [100.0, 103.113, 102.464, 105.006, 104.174, 104.326, 105.166, 105.923, 108.085, 107.203, 108.387, 108.003, 107.157, 106.788, 107.572, 109.49, 111.868, 111.241, 112.819, 112.84];
+new Chart(document.getElementById('chart').getContext('2d'), {
+  type: 'line',
+  data: { labels, datasets: [
+    { label: 'Posición', data: portfolio, borderColor: '#4A8B6A', backgroundColor: 'rgba(74,139,106,0.08)', borderWidth: 2.5, pointRadius: 0, pointHoverRadius: 5, fill: true, tension: 0.3 },
+    { label: 'GD30', data: other, borderColor: '#C9A96E', backgroundColor: 'transparent', borderWidth: 1.5, pointRadius: 0, pointHoverRadius: 4, fill: false, tension: 0.3, borderDash: [4,3] }
+  ] },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => `${c.dataset.label}: ${c.parsed.y.toFixed(1)} (${(c.parsed.y-100)>=0?'+':''}${(c.parsed.y-100).toFixed(2)}%)` } } },
+    scales: {
+      x: { grid: { display: false }, ticks: { color: '#6a6a5a', font: { family: "'Outfit', sans-serif", size: 11 }, maxTicksLimit: 10 } },
+      y: { grid: { color: 'rgba(0,0,0,0.04)' }, ticks: { color: '#6a6a5a', font: { family: "'Outfit', sans-serif", size: 11 }, callback: v => v.toFixed(0) } }
     }
-  });
-}
-
-cargarDatos().then(filas => {
-  if (!filas.length) { document.getElementById('kpiTotal').textContent = 'Sin datos'; return; }
-  actualizarKPIs(filas);
-  const labels = filas.map(r => { const [y, m, d] = r.fecha.split('-'); return `${d}/${m}`; });
-  dibujarChart(labels, filas.map(r => 100 + parseFloat(r.pnl_pct)));
-}).catch(err => { console.error('Error cargando datos del tracker:', err); document.getElementById('kpiTotal').textContent = 'Error'; });
+  }
+});
 
 window.currentLang = (new URLSearchParams(window.location.search).get('lang') || localStorage.getItem('nc_lang') || 'es');
 
@@ -423,7 +325,7 @@ applyLang();
 .wa-float svg { width: 28px; height: 28px; flex-shrink: 0; }
 .wa-float span { font-family: var(--sans, sans-serif); font-size: 0.82rem; font-weight: 500; }
 </style>
-<a class="wa-float" href="https://wa.me/5492233064584?text=Hola%2C%20quiero%20sumarme%20a%20la%20lista%20de%20difusi%C3%B3n%20del%20informe%20semanal%20de%20Nomad%20Capital." target="_blank" rel="noopener" aria-label="Suscribite al informe semanal por WhatsApp">
+<a class="wa-float" href="https://wa.me/5492233019465?text=Hola%2C%20quiero%20sumarme%20a%20la%20lista%20de%20difusi%C3%B3n%20del%20informe%20semanal%20de%20Nomad%20Capital." target="_blank" rel="noopener" aria-label="Suscribite al informe semanal por WhatsApp">
   <svg viewBox="0 0 32 32"><path d="M16.001 3C9.373 3 4 8.373 4 15.001c0 2.386.688 4.68 1.99 6.664L4 29l7.5-1.958a11.94 11.94 0 0 0 4.5.897h.003c6.628 0 12-5.373 12-12.001C28.003 8.373 22.63 3 16.001 3zm0 21.6a9.55 9.55 0 0 1-4.87-1.33l-.35-.207-3.62.945.966-3.53-.228-.363a9.56 9.56 0 0 1-1.47-5.113c0-5.29 4.31-9.6 9.6-9.6 5.29 0 9.6 4.31 9.6 9.6 0 5.29-4.31 9.598-9.628 9.598zm5.256-7.187c-.288-.144-1.703-.84-1.966-.936-.264-.096-.456-.144-.648.144-.192.288-.744.936-.912 1.128-.168.192-.336.216-.624.072-.288-.144-1.215-.448-2.314-1.428-.856-.763-1.434-1.706-1.602-1.994-.168-.288-.018-.444.126-.588.13-.13.288-.336.432-.504.144-.168.192-.288.288-.48.096-.192.048-.36-.024-.504-.072-.144-.648-1.56-.888-2.136-.234-.564-.472-.487-.648-.496-.168-.008-.36-.01-.552-.01a1.06 1.06 0 0 0-.768.36c-.264.288-1.008.984-1.008 2.4 0 1.416 1.032 2.784 1.176 2.976.144.192 2.03 3.096 4.914 4.34.687.297 1.222.474 1.64.606.689.219 1.316.188 1.812.114.553-.083 1.703-.696 1.943-1.369.24-.672.24-1.248.168-1.368-.072-.12-.264-.192-.552-.336z" fill="currentColor"/></svg>
   <span>Suscribite al informe semanal</span>
 </a>
